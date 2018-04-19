@@ -36,6 +36,7 @@ For details of event messages please see the following table.
 | 8 | Time is up | Moderator ⇒ | Task_failed | Time_is_up |
 | 9 | Succeeded the task | Moderator ⇒ | Task_succeeded | (blank) |
 | 10 | All tasks finished | Moderator ⇒ | Mission_complete | (blank) |
+
 **Note:** Moderator ⇒: Moderator to Robot, Robot ⇒: Robot to Moderator
 
 ## Task information
