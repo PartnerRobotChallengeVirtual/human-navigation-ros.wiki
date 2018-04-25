@@ -73,7 +73,7 @@ geometry_msgs/Point position
 |No | Name                               | Description |
 |:-:| ---------------------------------- | ------------|
 | 1 | name | Label name of the object |
-| 2 | destination | Position of the object in the ROS coordinate system |
+| 2 | position| Position of the object in the ROS coordinate system |
 
 
 ## Guidance message
