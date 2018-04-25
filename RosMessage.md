@@ -59,7 +59,7 @@ geometry_msgs/Point destination
 ```
 |No | Name       | Description |
 |:-:| ---------- | ------------|
-| 1 | environment_id | Environment ID (same as the environment name in Unity file) |
+| 1 | environment_id | Room layout ID |
 | 2 | target_object | Label and position of the target object |
 | 3 | objects_info | Labels and positions of objects excepting the target object |
 | 4 | destination | Center position of designated area to place the target object |
