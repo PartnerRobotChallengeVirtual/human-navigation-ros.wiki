@@ -113,6 +113,6 @@ geometry_msgs/Pose right_hand
 
 |No | Name       | Description |
 |:-:| ---------- | ------------|
-| 1 | head | Environment ID (same as the environment name in Unity file) |
+| 1 | head | Position and orientation of Avatar's head |
 | 2 | left_hand | Position and orientation of Avatar's left hand |
 | 3 | right_hand | Position and orientation of Avatar's right hand |
