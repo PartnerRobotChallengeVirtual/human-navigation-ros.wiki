@@ -29,8 +29,8 @@ For details of event messages please see the following table.
 | 1 | Send Are_you_ready? | Moderator ⇒ | Are_you_ready? | (blank) |
 | 2 | Send I_am_ready | Robot ⇒ | I_am_ready | (blank) |
 | 3 | Request of guidance message | Moderator ⇒ | Guidance_request | (blank) |
-| 4 | End of trial | Robot ⇒ | Task_finished | (blank) |
-| 5 | Go to next trial | Moderator ⇒ | Go_to_next_trial | (blank) |
+| 4 | End of session | Robot ⇒ | Task_finished | (blank) |
+| 5 | Go to next session | Moderator ⇒ | Go_to_next_session | (blank) |
 | 6 | Send Give_up | Robot ⇒ | Give_up | (blank) |
 | 7 | Give up | Moderator ⇒ | Task_failed  | Give_up |
 | 8 | Time is up | Moderator ⇒ | Task_failed | Time_is_up |
@@ -81,7 +81,7 @@ geometry_msgs/Point position
 
 The natural language instructions are provided to the test subject by sending
 The number of characters used in the instruction should not exceed 400.  
-Although the size of characters in message board effect in Unity is automatically adjusted according the number of characters, please be careful the size of a text area in the message board effect if you send long sentences with a lot of large characters (i.e., capital letters).  
+Although the size of characters in message board effect in Unity is automatically adjusted according to the number of characters, please be careful the size of a text area in the message board effect if you send long sentences with a lot of large characters (i.e., capital letters).  
 The robot can give instructions at any time.
 
 |No | Topic Name                         | Direction  | Message Type             | Description |
@@ -102,7 +102,7 @@ string display_type
 
 ## Avatar pose
 
-The robot can receive the pose of avatar.
+The robot can receive the pose of the avatar.
 
 ```
 [human_navigation/HumanNaviAvatarPose]
