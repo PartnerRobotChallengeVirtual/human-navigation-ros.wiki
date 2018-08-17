@@ -36,7 +36,8 @@ For details of event messages please see the following table.
 | 8 | Time is up | Moderator ⇒ | Task_failed | Time_is_up |
 | 9 | Succeeded the task | Moderator ⇒ | Task_succeeded | (blank) |
 | 10 | All tasks finished | Moderator ⇒ | Mission_complete | (blank) |
-| 11 | Request of avatar pose | Robot ⇒ | Get_avatar_pose| (blank) |
+| 11 | Request of avatar status | Robot ⇒ | Get_avatar_status| (blank) |
+| 12 | Request of object status | Robot ⇒ | Get_object_status| (blank) |
 
 **Note:** Moderator ⇒: Moderator to Robot, Robot ⇒: Robot to Moderator
 
@@ -54,28 +55,46 @@ The task information is sent from the moderator. The environment, objects to man
 ```
 [human_navigation/HumanNaviTaskInfo]
 string environment_id
-HumanNaviObjectInfo[] objects_info
 HumanNaviObjectInfo target_object
-geometry_msgs/Point destination
+HumanNaviDestination destination
+HumanNaviObjectInfo[] non_target_objects
+HumanNaviObjectInfo[] furniture
 ```
 |No | Name       | Description |
 |:-:| ---------- | ------------|
 | 1 | environment_id | Room layout ID |
-| 2 | target_object | Label and position of the target object |
-| 3 | objects_info | Labels and positions of objects excepting the target object |
-| 4 | destination | Center position of designated area to place the target object |
+| 2 | target_object | Label, position, and orientation of the target object |
+| 3 | destination | Anchor position, orientation, and size of designated area to place the target object|
+| 4 | non_target_objects | Label, position, and orientation of objects excepting the target object |
+| 5 | furniture | Label, position, and orientation of furniture objects |
+
 
 ```
 [human_navigation/HumanNaviObjectInfo]
 string name
 geometry_msgs/Point position
+geometry_msgs/Quaternion orientation
 ```
 
 |No | Name                               | Description |
 |:-:| ---------------------------------- | ------------|
 | 1 | name | Label name of the object |
 | 2 | position| Position of the object in the ROS coordinate system |
+| 3 | orientation| orientation of the object in the ROS coordinate system |
 
+
+```
+[human_navigation/HumanNaviDestination]
+geometry_msgs/Point position
+geometry_msgs/Quaternion orientation
+geometry_msgs/Point size
+```
+
+|No | Name                               | Description |
+|:-:| ---------------------------------- | ------------|
+| 1 | position| Anchor position of the destination in the ROS coordinate system |
+| 2 | orientation| Orientation of the destination in the ROS coordinate system |
+| 3 | size | Area size of the destination |
 
 ## Guidance message
 
@@ -100,19 +119,41 @@ string display_type
 | 1 | message | Instruction statement by natural language |
 | 2 | display_type | Target message boards to show the instruction statement for the test subject <br> **"All"** : instruction is shown above the robot and in the HMD of the test subject <br> **"RobotOnly"** : instruction is shown only above the robot <br> **"AvatarOnly"** : instruction is shown only in the HMD <br> **"None"** : instructions are provided to the test subject only verbally|
 
-## Avatar pose
+## Avatar status
 
-The robot can receive the pose of the avatar.
+The robot can receive the current status of the avatar by sending "Get_avatar_status" message to the moderator.
 
 ```
-[human_navigation/HumanNaviAvatarPose]
+[human_navigation/HumanNaviAvatarStatus]
 geometry_msgs/Pose head
+geometry_msgs/Pose body
 geometry_msgs/Pose left_hand
 geometry_msgs/Pose right_hand
+string object_in_left_hand
+string object_in_right_hand
+bool is_target_object_in_left_hand
+bool is_target_object_in_right_hand
 ```
 
 |No | Name       | Description |
 |:-:| ---------- | ------------|
 | 1 | head | Position and orientation of Avatar's head |
+| 2 | body | Position and orientation of Avatar's chest (EthanSpine2) |
 | 2 | left_hand | Position and orientation of Avatar's left hand |
 | 3 | right_hand | Position and orientation of Avatar's right hand |
+| 3 | object_in_left_hand | Label of the object in the left hand |
+| 3 | object_in_right_hand | Label of the obkect in the right hand |
+| 3 | is_target_object_in_left_hand | Whether the object in left hand is the target object |
+| 3 | is_target_object_in_right_hand | Whether the object in right hand is the target object |
+
+## Object status
+The robot can receive the current status of the objects by sending "Get_object_status" message to the moderator.
+
+```
+HumanNaviObjectInfo target_object
+HumanNaviObjectInfo[] non_target_objects
+```
+|No | Name       | Description |
+|:-:| ---------- | ------------|
+| 1 | target_object | Label, position, and orientation of the target object |
+| 2 | non_target_objects | Label, position, and orientation of objects excepting the target object |
