@@ -42,8 +42,7 @@ For details of event messages please see the following table.
 | 14 | TTS is running | Moderator ⇒ | Speech_state | Is_speaking |
 | 15 | TTS is not running | Moderator ⇒ | Speech_state | Is_not_speaking |
 | 16 | TTS started an utterance | Moderator ⇒ | Speech_result | Started |
-| 17 | ~TTS rejected a guidance message~ | ~Moderator ⇒~ | ~Speech_result~ | ~Cancelled~ |
-| 18 | TTS finished an utterance | Moderator ⇒ | Speech_result | Finished |
+| 17 | TTS finished an utterance | Moderator ⇒ | Speech_result | Finished |
 
 **Note:** Moderator ⇒: Moderator to Robot, Robot ⇒: Robot to Moderator
 
