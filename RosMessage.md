@@ -103,7 +103,7 @@ geometry_msgs/Point size
 
 ## Guidance message
 
-The natural language instructions are provided to the test subject by sending.
+The natural language instructions are provided audibly and visually to the test subject by sending the guidance message.
 The number of characters used in the instruction should not exceed 400.  
 Although the size of characters in message board effect in Unity is automatically adjusted according to the number of characters, please be careful the size of a text area in the message board effect if you send long sentences with a lot of large characters (i.e., capital letters).  
 The robot can give instructions at any time.
