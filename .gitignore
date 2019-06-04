@@ -1,0 +1,6 @@
+# Eclipse
+.settings/
+.cproject
+.project
+*.md.html
+

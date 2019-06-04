@@ -118,11 +118,15 @@ The robot can give instructions at any time.
 [human_navigation/HumanNaviGuidanceMsg]
 string message
 string display_type
+string source_language
+string target_language
 ```
 |No | Name                               | Description |
 |:-:| ---------------------------------- | ------------|
 | 1 | message | Instruction statement by natural language |
 | 2 | display_type | Target message boards to show the instruction statement for the test subject <br> **"All"** : instruction is shown above the robot and in the HMD of the test subject <br> **"RobotOnly"** : instruction is shown only above the robot <br> **"AvatarOnly"** : instruction is shown only in the HMD <br> **"None"** : instructions are provided to the test subject only verbally|
+| 3 | source_language | Blank. If you want to translate, set ISO-639-1 language code  (e.g. "en"). |
+| 4 | target_language | Blank. If you want to translate, set ISO-639-1 language code  (e.g. "ja").  |
 
 ## Avatar status
 
